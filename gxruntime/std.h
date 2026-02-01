@@ -2,7 +2,10 @@
 #ifndef STD_H
 #define STD_H
 
-#include "../../fmodapi375win/api/inc/fmod.h"
+//fmod path set by cmake now
+#ifdef FMOD_AVAILABLE
+#include <fmod.h>
+#endif
 
 #include "../config/config.h"
 #include "../stdutil/stdutil.h"

@@ -8,3 +8,13 @@ Release
 _release
 *__Win32_*
 /innosetup/installs
+
+#cmake build dirs
+/build/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.vcxproj*
+*.sln

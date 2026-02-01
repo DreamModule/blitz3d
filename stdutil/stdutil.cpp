@@ -3,6 +3,7 @@
 
 #include <set>
 #include <math.h>
+#include <stdio.h>   //for sprintf
 #include <stdlib.h>
 #include <windows.h>
 
@@ -135,16 +136,18 @@ void checkmem( ostream &out ){
 
 #endif
 
+//fixed: was calling itself recursively - d'oh!
 int atoi( const string &s ){
-	return atoi( s.c_str() );
+	return ::atoi( s.c_str() );
 }
 
 double atof( const string &s ){
-	return atof( s.c_str() );
+	return ::atof( s.c_str() );
 }
 
 string itoa( int n ){
-	char buff[32];itoa( n,buff,10 );
+	char buff[32];
+	sprintf( buff,"%d",n );  //was calling itoa recursively!
 	return string( buff );
 }
 
@@ -324,7 +327,7 @@ qstreambuf::qstreambuf(){
 }
 
 qstreambuf::~qstreambuf(){
-	delete buf;
+	delete[] buf;  //was delete - memory leak!
 }
 
 int qstreambuf::size(){
@@ -352,7 +355,7 @@ qstreambuf::int_type qstreambuf::overflow( qstreambuf::int_type c ){
 		int n_sz=sz*2;if( n_sz<MIN_SIZE ) n_sz=MIN_SIZE;
 		char *n_buf=d_new char[ n_sz ];
 		memcpy( n_buf,gptr(),sz );
-		delete buf;buf=n_buf;
+		delete[] buf;buf=n_buf;  //was delete - memory leak!
 		setg( buf,buf,buf+sz );
 		setp( buf+sz,buf+sz,buf+n_sz );
 	}
